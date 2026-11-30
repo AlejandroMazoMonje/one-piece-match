@@ -1,0 +1,116 @@
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz | One Piece Match</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+
+    <script src="preguntasquiz.js" defer></script>
+    <script src="quiz.js" defer></script>
+</head>
+
+<body>
+
+    <main class="quiz-portada">
+
+        <div class="contenedor-quiz">
+
+            <header class="cabecera-quiz">
+
+                <a href="index.html" class="volver-inicio">
+                    ← Volver al inicio
+                </a>
+
+                <p class="marca">ONE PIECE MATCH</p>
+
+                <h1>¿Cuánto sabes de One Piece?</h1>
+
+                <p>
+                    Demuestra tus conocimientos y descubre
+                    qué nivel de aventura te corresponde.
+                </p>
+
+            </header>
+
+            <!-- Pantalla inicial -->
+
+            <section id="pantalla-inicio-quiz"
+                     class="panel-quiz">
+
+                <h2>¡Prepárate para la aventura!</h2>
+
+                <p>
+                    Responde preguntas de diferentes etapas
+                    de One Piece. Tus aciertos determinarán
+                    el nivel de tu cuestionario de perfil.
+                </p>
+
+                <button id="comenzar-quiz" type="button">
+                    Comenzar el quiz
+                </button>
+
+            </section>
+
+            <!-- Pantalla de preguntas -->
+
+            <section id="pantalla-pregunta-quiz"
+                     class="panel-quiz"
+                     hidden>
+
+                <p id="progreso-quiz"></p>
+
+                <p id="dificultad-quiz"></p>
+
+                <h2 id="texto-pregunta-quiz"></h2>
+
+                <div id="opciones-quiz"></div>
+
+                <p id="feedback-quiz" role="status"></p>
+
+                <button id="siguiente-quiz"
+                        type="button"
+                        disabled>
+                    Siguiente →
+                </button>
+
+            </section>
+
+            <!-- Pantalla de resultados -->
+
+            <section id="pantalla-resultado-quiz"
+                     class="panel-quiz"
+                     hidden>
+
+                <h2>¡Quiz terminado!</h2>
+
+                <p id="mensaje-resultado-quiz"></p>
+
+                <p id="nivel-asignado-quiz"></p>
+                
+                <div id="revision-quiz" class="revision-quiz"></div>
+
+                <button id="continuar-cuestionario"
+                        type="button">
+                    Continuar al cuestionario
+                </button>
+
+                <a href="index.html">
+                    Volver a la portada
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

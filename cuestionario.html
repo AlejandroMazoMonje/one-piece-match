@@ -1,0 +1,116 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cuestionario | One Piece Match</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cuestionariovs.css">
+
+    <script src="personajes.js" defer></script>
+    <script src="cuestionariopreguntas.js" defer></script>
+</head>
+
+<body>
+
+    <main class="cuestionario-portada">
+
+        <div class="contenedor-cuestionario">
+
+            <header class="cabecera-cuestionario">
+                <a href="index.html" class="volver-inicio">
+                    ← Volver al inicio
+                </a>
+
+                <p class="marca">ONE PIECE MATCH</p>
+
+                <h1>Descubre tu personaje</h1>
+
+                <p>
+                    Responde a las preguntas y construye tu perfil
+                    dentro del mundo de One Piece.
+                </p>
+            </header>
+
+            <section class="panel-pregunta" id="panel-pregunta">
+
+                <ol class="progreso" id="progreso"
+                    aria-label="Progreso del cuestionario">
+                </ol>
+
+                <div class="informacion-paso">
+                    <p id="numero-paso">PASO 1 DE 8</p>
+                    <h2 id="titulo-pregunta"></h2>
+                    <p id="ayuda-pregunta"></p>
+                </div>
+
+                <form id="formulario-pregunta" novalidate>
+
+                    <div id="campo-pregunta"></div>
+
+                    <p id="mensaje-error"
+                       class="mensaje-error"
+                       role="alert">
+                    </p>
+
+                    <div class="navegacion-preguntas">
+
+                        <button type="button"
+                                id="anterior"
+                                class="boton-anterior">
+                            ← Anterior
+                        </button>
+
+                        <button type="submit"
+                                id="siguiente"
+                                class="boton-siguiente">
+                            Siguiente →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section id="pantalla-final"
+                     class="pantalla-final"
+                     hidden>
+
+                <p class="marca">ONE PIECE MATCH</p>
+                <h2>Tu compatibilidad con el mundo de One Piece</h2>
+                <p id="mensaje-resultados" class="mensaje-resultados">
+                    Estamos comparando tus respuestas con la lista de personajes.
+                </p>
+
+                <div id="resultados-personajes" class="resultados-personajes"></div>
+
+                <details class="detalle-perfil">
+                    <summary>Ver el perfil usado para esta búsqueda</summary>
+                    <p class="ayuda-sorteos">Las respuestas «Me da igual» se resuelven al azar una sola vez por búsqueda.</p>
+                    <ul id="resumen-perfil-usado"></ul>
+                </details>
+
+                <button type="button"
+                        id="reiniciar"
+                        class="boton-siguiente">
+                    Probar otro perfil
+                </button>
+
+                <a href="index.html" class="enlace-inicio">
+                    Volver a la portada
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

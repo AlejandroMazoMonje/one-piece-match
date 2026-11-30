@@ -1,0 +1,841 @@
+
+
+
+/* Fondo del cuestionario */
+.cuestionario-portada {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 30px 18px 60px;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.48),
+            rgba(0, 0, 0, 0.66)
+        ),
+        url("imagenes/portada1.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Humo decorativo */
+.cuestionario-portada::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    left: -10%;
+    bottom: 0;
+    width: 120%;
+    height: 30%;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 100%,
+            rgba(195, 200, 205, 0.28),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 75% 100%,
+            rgba(195, 200, 205, 0.24),
+            transparent 55%
+        );
+
+    filter: blur(22px);
+}
+
+/* Contenedor general */
+.contenedor-cuestionario {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Cabecera */
+.cabecera-cuestionario {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 10px 0 25px;
+    text-shadow: 0 3px 8px #000;
+}
+
+.volver-inicio {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.volver-inicio:hover,
+.enlace-inicio:hover {
+    text-decoration: underline;
+}
+
+.marca {
+    color: #f5cb55;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cabecera-cuestionario h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    margin-bottom: 10px;
+}
+
+.cabecera-cuestionario > p:last-child {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Tarjeta con la pregunta */
+.panel-pregunta,
+.pantalla-final {
+    background: rgba(255, 250, 241, 0.97);
+    color: #29231c;
+
+    padding: clamp(20px, 4vw, 38px);
+    border: 2px solid #c6a56a;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42);
+}
+
+/* Barra de progreso */
+.progreso {
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    align-items: center;
+
+    margin: 0 0 30px;
+    padding: 0;
+}
+
+.progreso li {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Línea que une los círculos */
+.progreso li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: calc(50% + 14px);
+    width: calc(100% - 28px);
+    height: 4px;
+
+    transform: translateY(-50%);
+    background: #d8cbbb;
+    z-index: 0;
+}
+
+.progreso li.completado::after {
+    background: #b58a35;
+}
+
+/* Número dentro de cada círculo */
+.progreso li span {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    background: #e5ddd1;
+    color: #5b5145;
+    border: 2px solid #c9bba8;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.progreso li.activo span {
+    background: #b52e22;
+    border-color: #b52e22;
+    color: white;
+
+    box-shadow: 0 0 0 4px rgba(181, 46, 34, 0.15);
+}
+
+.progreso li.completado span {
+    background: #b58a35;
+    border-color: #b58a35;
+    color: white;
+}
+
+.progreso li.omitido span {
+    background: #d7d0c5;
+    border-style: dashed;
+    color: #716556;
+}
+
+/* Texto del paso */
+.informacion-paso {
+    margin-bottom: 24px;
+}
+
+#numero-paso {
+    color: #a52b20;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+#titulo-pregunta {
+    font-size: clamp(23px, 4vw, 32px);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+#ayuda-pregunta {
+    color: #706354;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* Opciones de respuesta */
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 50px;
+    padding: 12px;
+
+    background: #fffdf9;
+    border: 1px solid #d9cdbb;
+    border-radius: 8px;
+
+    cursor: pointer;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.opcion:hover {
+    border-color: #b58a35;
+}
+
+.opcion:has(input:checked) {
+    background: #fff0d2;
+    border: 2px solid #b52e22;
+    padding: 11px;
+}
+
+.opcion input {
+    flex-shrink: 0;
+    accent-color: #b52e22;
+    width: 17px;
+    height: 17px;
+}
+
+/* Campos numéricos y desplegables */
+.campo-numero,
+.campo-desplegable {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+
+    background: #fffdf9;
+    border: 1px solid #bcae9a;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 16px;
+    color: #29231c;
+}
+
+.campo-numero:focus,
+.campo-desplegable:focus {
+    outline: 2px solid #b58a35;
+    outline-offset: 2px;
+}
+
+.etiqueta-campo {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.unidad-campo {
+    display: block;
+    color: #706354;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Mensajes de error */
+.mensaje-error {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #a52b20;
+    font-size: 14px;
+}
+
+/* Botones de navegación */
+.navegacion-preguntas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.boton-anterior,
+.boton-siguiente {
+    min-width: 130px;
+    min-height: 46px;
+    padding: 12px 20px;
+
+    border: 2px solid #b52e22;
+    border-radius: 30px;
+
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.boton-anterior {
+    color: #b52e22;
+    background: transparent;
+}
+
+.boton-siguiente {
+    color: white;
+    background: #b52e22;
+}
+
+.boton-anterior:hover:not(:disabled),
+.boton-siguiente:hover {
+    transform: translateY(-2px);
+}
+
+.boton-anterior:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Pantalla final */
+.pantalla-final {
+    text-align: center;
+}
+
+.pantalla-final h2 {
+    color: #a52b20;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.pantalla-final > p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.pantalla-final ul {
+    text-align: left;
+    padding-left: 22px;
+    margin-bottom: 22px;
+    line-height: 1.8;
+}
+
+.enlace-inicio {
+    display: block;
+    margin-top: 18px;
+    color: #a52b20;
+}
+
+/* Móviles */
+@media (max-width: 520px) {
+    .cuestionario-portada {
+        padding: 18px 12px 35px;
+    }
+
+    .panel-pregunta,
+    .pantalla-final {
+        padding: 20px 15px;
+    }
+
+    .progreso {
+        margin-bottom: 25px;
+    }
+
+    .progreso li span {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .progreso li:not(:last-child)::after {
+        left: calc(50% + 12px);
+        width: calc(100% - 24px);
+    }
+
+    .opciones {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .navegacion-preguntas {
+        gap: 10px;
+    }
+
+    .boton-anterior,
+    .boton-siguiente {
+        min-width: 0;
+        padding: 11px 14px;
+        flex: 1;
+    }
+}
+
+/* ==========================================================
+   RESULTADOS ONE PIECE MATCH
+   Estilos recuperados para limitar las imágenes y conservar
+   las tarjetas secundarias en un tamaño más compacto.
+   ========================================================== */
+.resultados-personajes {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.tarjeta-resultado {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid #e6ddcf;
+    border-radius: 12px;
+    background: rgba(255, 253, 249, 0.96);
+    color: #29231c;
+    text-align: left;
+}
+
+/* La imagen principal mantiene el tamaño destacado, sin desbordarse. */
+.tarjeta-principal .imagen-personaje {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 950px;
+    height: auto;
+    max-height: 535px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 auto 18px;
+    border-radius: 12px;
+    background: #eee8df;
+}
+
+/* Las otras dos imágenes quedan más contenidas. */
+.tarjeta-alternativa .imagen-personaje {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    max-height: 350px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    border-radius: 10px;
+    background: #eee8df;
+}
+
+.cabecera-resultado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+}
+
+.puesto-resultado {
+    display: inline-flex;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #b52e22;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nombre-resultado {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: #30271f;
+    font-size: 32px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.porcentaje-resultado {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #9b6a1b;
+    font-size: 34px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.barra-coincidencia {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 950px;
+    height: 12px;
+    margin: 14px auto 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e4ddd2;
+}
+
+.barra-coincidencia-relleno {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b52e22 0%, #c59a3e 100%);
+    transition: width 0.3s ease;
+}
+
+.tarjeta-principal .barra-coincidencia {
+    width: 100%;
+    max-width: 950px;
+}
+
+.tarjeta-alternativa {
+    text-align: center;
+}
+
+.tarjeta-alternativa .cabecera-resultado {
+    justify-content: center;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.tarjeta-alternativa .nombre-resultado {
+    font-size: 25px;
+    text-align: center;
+}
+
+.tarjeta-alternativa .porcentaje-resultado {
+    font-size: 28px;
+}
+
+.tarjeta-alternativa .barra-coincidencia {
+    max-width: 620px;
+}
+
+.cobertura-datos {
+    margin: 12px 0 18px;
+    color: #776b5d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.datos-resultado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin-top: 16px;
+    text-align: left;
+}
+
+.dato-resultado {
+    min-width: 0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.dato-etiqueta {
+    color: #805b25;
+    font-weight: bold;
+}
+
+.coincidencias-nota,
+.nota-provisional {
+    margin: 18px 0 0;
+    color: #776b5d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tarjeta-alternativa .datos-resultado {
+    max-width: 720px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.tarjeta-alternativa .dato-resultado {
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .tarjeta-resultado {
+        padding: 12px;
+    }
+
+    .tarjeta-principal .imagen-personaje,
+    .tarjeta-alternativa .imagen-personaje {
+        max-width: 100%;
+        max-height: 320px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .cabecera-resultado {
+        gap: 9px;
+    }
+
+    .puesto-resultado {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .nombre-resultado {
+        font-size: 23px;
+    }
+
+    .porcentaje-resultado {
+        font-size: 26px;
+    }
+
+    .tarjeta-alternativa .nombre-resultado {
+        font-size: 20px;
+    }
+
+    .tarjeta-alternativa .porcentaje-resultado {
+        font-size: 23px;
+    }
+
+    .datos-resultado {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+}
+
+
+
+/* ==========================================================
+   ONE PIECE MATCH — DISTRIBUCIÓN FINAL DE RESULTADOS
+   La geometría de cada marco es fija. Las imágenes se contienen
+   dentro del marco, sin recortes ni deformaciones.
+   ========================================================== */
+
+#resultados-personajes.resultados-personajes {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    width: 100% !important;
+    margin: 24px 0 0 !important;
+}
+
+#resultados-personajes > .tarjeta-resultado {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    overflow: hidden !important;
+    border: 1px solid #e6ddcf;
+    border-radius: 12px;
+    background: rgba(255, 253, 249, 0.97);
+    color: #29231c;
+    text-align: left;
+}
+
+/* La primera ficha ocupa toda la fila superior. */
+#resultados-personajes > .tarjeta-principal {
+    grid-column: 1 / -1 !important;
+}
+
+/* Cabecera principal: número, nombre y porcentaje en una línea. */
+#resultados-personajes > .tarjeta-principal > .cabecera-resultado {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+#resultados-personajes > .tarjeta-principal > .cabecera-resultado > .nombre-resultado {
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: clamp(25px, 3vw, 34px) !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+#resultados-personajes > .tarjeta-principal > .cabecera-resultado > .porcentaje-resultado {
+    margin: 0 !important;
+    font-size: clamp(27px, 3vw, 38px) !important;
+    white-space: nowrap;
+}
+
+/* Barra principal: el ancho exacto del marco de imagen, no el del porcentaje. */
+#resultados-personajes > .tarjeta-principal > .barra-coincidencia {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 12px !important;
+    margin: 12px 0 16px !important;
+}
+
+/* Marco de imagen principal: altura constante aunque la foto sea vertical u horizontal. */
+#resultados-personajes > .tarjeta-principal > .imagen-personaje {
+    display: block !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: clamp(250px, 36vw, 460px) !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: 0 auto 16px !important;
+    padding: 6px !important;
+    border-radius: 10px;
+    background: #eee8df;
+}
+
+/* Las dos alternativas comparten exactamente el mismo ancho y alto de marco. */
+#resultados-personajes > .tarjeta-alternativa {
+    align-self: stretch !important;
+    height: 100% !important;
+    text-align: center !important;
+}
+
+#resultados-personajes > .tarjeta-alternativa > .imagen-personaje {
+    display: block !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: clamp(190px, 19vw, 250px) !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: 0 auto 14px !important;
+    padding: 5px !important;
+    border-radius: 9px;
+    background: #eee8df;
+}
+
+#resultados-personajes > .tarjeta-alternativa > .cabecera-resultado {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+#resultados-personajes > .tarjeta-alternativa > .cabecera-resultado > .nombre-resultado {
+    flex: 1 1 110px;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(18px, 2vw, 25px) !important;
+    text-align: center !important;
+    overflow-wrap: anywhere;
+}
+
+#resultados-personajes > .tarjeta-alternativa > .cabecera-resultado > .porcentaje-resultado {
+    margin: 0 !important;
+    font-size: clamp(22px, 2.2vw, 29px) !important;
+}
+
+#resultados-personajes > .tarjeta-alternativa > .barra-coincidencia {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 12px 0 !important;
+}
+
+/* En escritorio ambas tarjetas alternativas ocupan la misma altura de fila. */
+#resultados-personajes > .tarjeta-alternativa .datos-resultado {
+    width: 100%;
+    max-width: none;
+    margin: 12px 0 0;
+}
+
+/* Móvil: una columna, conservando los marcos fijos y sin recortar fotos. */
+@media (max-width: 760px) {
+    #resultados-personajes.resultados-personajes {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px !important;
+    }
+
+    #resultados-personajes > .tarjeta-principal {
+        grid-column: 1 !important;
+    }
+
+}
+
+@media (max-width: 420px) {
+    #resultados-personajes > .tarjeta-resultado {
+        padding: 12px !important;
+    }
+
+    #resultados-personajes > .tarjeta-principal > .cabecera-resultado {
+        grid-template-columns: 34px minmax(0, 1fr) auto !important;
+        gap: 8px !important;
+    }
+}

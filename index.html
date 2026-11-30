@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Piece Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="portada">
+
+        <header class="titulo">
+            <p class="titulo-superior">¿Qué personaje de</p>
+
+            <h1 class="logo">
+                <span class="letra-o">O</span>NE PIECE
+            </h1>
+
+            <p class="titulo-inferior">eres?</p>
+        </header>
+
+        <!-- Reproductor de música -->
+<div class="reproductor-musica">
+    <button
+        type="button"
+        id="boton-musica"
+        class="boton-control-musica"
+        aria-label="Activar música"
+        title="Activar música"
+        aria-pressed="false">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linejoin="round"/>
+
+            <g class="ondas" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round">
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                <path d="M19 5a10 10 0 0 1 0 14"/>
+            </g>
+
+            <path class="tachado"
+                  d="m16 9 6 6m0-6-6 6"
+                  fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <audio id="musica-fondo"
+           preload="auto"
+           src="./musica/opening.mp3"></audio>
+</div>
+
+        <section class="carteles-inicio" aria-label="Elige cómo quieres empezar">
+
+            <!-- Cartel izquierdo: acceso directo al cuestionario de compatibilidad -->
+            <article class="opcion-cartel">
+                <a class="enlace-cartel"
+                   href="cuestionario.html"
+                   aria-label="Comenzar: descubrir qué personaje de One Piece serías"
+                   title="Comenzar el cuestionario">
+                    <img src="imagenes/boton_izda.png"
+                         alt="Cartel COMENZAR: descubre directamente qué personaje serías"
+                         loading="eager">
+                </a>
+
+                <div class="descripcion-cartel descripcion-comenzar">
+                    <h2>Cuestionario directo</h2>
+                    <p>Ve directamente al cuestionario de compatibilidad. Responde 8 preguntas sobre tus preferencias y características para descubrir los 3 personajes que mejor encajan contigo.</p>
+                </div>
+            </article>
+
+            <!-- Cartel derecho: acceso al quiz de conocimientos -->
+            <article class="opcion-cartel">
+                <a class="enlace-cartel"
+                   href="quiz.html"
+                   aria-label="Hacer el quiz de conocimientos de One Piece"
+                   title="Hacer el quiz">
+                    <img src="imagenes/boton_der.png"
+                         alt="Cartel QUIZ: responde preguntas para conocer tu nivel de One Piece"
+                         loading="eager">
+                </a>
+
+                <div class="descripcion-cartel descripcion-quiz">
+                    <h2>Quiz de conocimientos</h2>
+                    <p>Contesta 9 preguntas para medir cuánto sabes de One Piece. Tu puntuación ajustará el cuestionario de compatibilidad que harás después, con más o menos preguntas sobre tus preferencias y características.</p>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Pantalla de entrada: solo aparece si el navegador bloquea el sonido -->
+    <button type="button" id="pantalla-entrada" class="pantalla-entrada" hidden>
+        <span class="pantalla-entrada-texto">Pulsa para zarpar</span>
+        <span class="pantalla-entrada-subtexto">(activa la música)</span>
+    </button>
+
+    <script>
+        const musicaFondo = document.getElementById("musica-fondo");
+        const botonMusica = document.getElementById("boton-musica");
+        const pantallaEntrada = document.getElementById("pantalla-entrada");
+        const SEGUNDO_INICIO = 5;
+
+        // Eventos que el navegador acepta como "gesto del usuario" para permitir sonido.
+        const EVENTOS_GESTO = ["pointerdown", "keydown", "touchend", "click"];
+
+        musicaFondo.volume = 0.15; // Volumen bajo (15 %).
+
+        // "sonando": se oye · "esperando": el navegador aún no deja sonido
+        // "apagada": el usuario la apagó con el botón
+        let estado = "esperando";
+
+        function actualizarBoton() {
+            const seOye = estado === "sonando";
+            botonMusica.classList.toggle("silenciada", !seOye);
+            botonMusica.setAttribute("aria-pressed", String(seOye));
+            const texto = seOye ? "Apagar música" : "Activar música";
+            botonMusica.setAttribute("aria-label", texto);
+            botonMusica.setAttribute("title", texto);
+        }
+
+        function cambiarEstado(nuevo) {
+            estado = nuevo;
+            actualizarBoton();
+        }
+
+        function esperarEvento(nombre) {
+            return new Promise((resolve, reject) => {
+                musicaFondo.addEventListener(nombre, resolve, { once: true });
+                musicaFondo.addEventListener("error", () => reject(musicaFondo.error), { once: true });
+            });
+        }
+
+        async function esperarMetadatos() {
+            if (musicaFondo.readyState < HTMLMediaElement.HAVE_METADATA) {
+                await esperarEvento("loadedmetadata");
+            }
+        }
+
+        function intentarSalto(segundo, msMaximo) {
+            return new Promise((resolve) => {
+                let terminado = false;
+                const fin = () => {
+                    if (terminado) return;
+                    terminado = true;
+                    musicaFondo.removeEventListener("seeked", fin);
+                    clearTimeout(reloj);
+                    resolve(Math.abs(musicaFondo.currentTime - segundo) < 0.5);
+                };
+                const reloj = setTimeout(fin, msMaximo);
+                musicaFondo.addEventListener("seeked", fin);
+                try {
+                    musicaFondo.currentTime = segundo;
+                } catch (error) {
+                    fin();
+                }
+            });
+        }
+
+        /* Algunos servidores no permiten saltar a mitad de un archivo y el
+           navegador ignora el salto al segundo 5 (empieza en el 0). Si pasa
+           eso, se descarga la canción entera a memoria, donde sí se puede saltar. */
+        let cancionEnMemoria = false;
+        async function irAlSegundoCinco() {
+            await esperarMetadatos();
+            if (Math.abs(musicaFondo.currentTime - SEGUNDO_INICIO) < 0.05) return;
+            if (await intentarSalto(SEGUNDO_INICIO, 1500)) return;
+
+            if (!cancionEnMemoria && location.protocol !== "file:") {
+                cancionEnMemoria = true;
+                const respuesta = await fetch(musicaFondo.currentSrc || musicaFondo.src, { cache: "no-store" });
+                const datos = await respuesta.blob();
+                musicaFondo.src = URL.createObjectURL(datos);
+                await esperarMetadatos();
+                await intentarSalto(SEGUNDO_INICIO, 3000);
+            }
+        }
+
+        /* Los navegadores no dejan reproducir audio CON sonido hasta que el
+           usuario toca la página. Al cargar se intenta con sonido; si el
+           navegador lo bloquea, la canción avanza en silencio desde el
+           segundo 5 y el sonido entra con el primer clic, toque o tecla. */
+
+        function esperarPrimerGesto() {
+            EVENTOS_GESTO.forEach((evento) =>
+                document.addEventListener(evento, alPrimerGesto, { capture: true }));
+        }
+
+        function dejarDeEsperarGesto() {
+            EVENTOS_GESTO.forEach((evento) =>
+                document.removeEventListener(evento, alPrimerGesto, { capture: true }));
+        }
+
+        function alPrimerGesto(evento) {
+            // Los clics sobre el botón los gestiona el propio botón.
+            if (botonMusica.contains(evento.target)) return;
+            activarSonido();
+        }
+
+        function mostrarPantallaEntrada() {
+            if (estado === "esperando") pantallaEntrada.hidden = false;
+        }
+
+        function ocultarPantallaEntrada() {
+            pantallaEntrada.hidden = true;
+        }
+
+        function activarSonido() {
+            dejarDeEsperarGesto();
+            ocultarPantallaEntrada();
+            musicaFondo.muted = false;
+            cambiarEstado("sonando");
+            if (musicaFondo.paused) {
+                irAlSegundoCinco()
+                    .then(() => musicaFondo.play())
+                    .catch((error) => console.info("No se pudo reproducir el audio:", error));
+            }
+        }
+
+        async function arrancarAlCargar() {
+            await irAlSegundoCinco();
+            if (estado !== "esperando") return; // El usuario ya actuó mientras cargaba.
+
+            try {
+                musicaFondo.muted = false;
+                await musicaFondo.play();
+                cambiarEstado("sonando");
+                return;
+            } catch (error) {
+                if (error.name !== "NotAllowedError") throw error;
+            }
+
+            // Sonido bloqueado: avanza en silencio hasta el primer gesto,
+            // que se pide con la pantalla de entrada.
+            mostrarPantallaEntrada();
+            esperarPrimerGesto();
+            musicaFondo.muted = true;
+            try {
+                await musicaFondo.play();
+            } catch (error) {
+                // Si se bloquea incluso en silencio, empezará en el segundo 5 con el primer gesto.
+                musicaFondo.muted = false;
+            }
+        }
+
+        function apagarMusica() {
+            dejarDeEsperarGesto();
+            ocultarPantallaEntrada();
+            musicaFondo.pause();
+            musicaFondo.muted = false;
+            cambiarEstado("apagada");
+            // Al volver a encenderla, empezará otra vez en el segundo 5.
+            irAlSegundoCinco().catch(() => {});
+        }
+
+        botonMusica.addEventListener("click", () => {
+            if (estado === "sonando") {
+                apagarMusica();
+            } else {
+                activarSonido();
+            }
+        });
+
+        musicaFondo.addEventListener("ended", apagarMusica);
+
+        actualizarBoton();
+        esperarPrimerGesto(); // Por si el usuario toca la página antes de que cargue el audio.
+        arrancarAlCargar().catch((error) => console.info("No se pudo iniciar el audio:", error));
+    </script>
+
+</body>
+
+</html>
