@@ -849,7 +849,18 @@ function obtenerCandidatosImagen(nombre) {
 
 function asignarImagenPersonaje(imagen, nombre) {
 
-    const candidatos = obtenerCandidatosImagen(nombre);
+    // Los archivos de imagenes_personajes usan "_" en lugar de espacios
+    // (p. ej. "Boa_Hancock.png"), así que se prueba también esa variante.
+    const candidatos = [...new Set(
+        obtenerCandidatosImagen(nombre).flatMap((candidato) => {
+            const sinBarras = candidato.replace(/\//g, "");
+            return [
+                candidato,
+                candidato.replace(/ /g, "_"),
+                sinBarras.replace(/ /g, "_")
+            ];
+        })
+    )];
 
     let indice = 0;
 
