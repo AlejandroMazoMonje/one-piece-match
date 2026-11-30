@@ -891,8 +891,8 @@ function mostrarResultados(perfil, sorteos, resultados) {
     resumenPerfil.innerHTML = "";
 
     mensaje.textContent = DATOS_PERSONAJES.length
-        ? `Nivel ${nombreNivel[nivelNormalizado]}: comparación iniciada desde ${DATOS_PERSONAJES.length.toLocaleString("es-ES")} registros de tu Excel. La edad y la altura deben estar dentro de ±10 %; si has elegido un valor concreto, los personajes sin ese dato se descartan. En los demás atributos, los campos vacíos no dan puntos: solo reciben un valor neutro del 50 % cuando has pulsado «Me da igual». Cada ficha indica cuántos criterios tienen datos conocidos. El porcentaje es orientativo, no una probabilidad real.`
-        : "No se han podido cargar los personajes. Comprueba que personajes.js está en la misma carpeta que cuestionario.html.";
+        ? `Nivel ${nombreNivel[nivelNormalizado]}: estos son los personajes que más se parecen a ti entre los ${DATOS_PERSONAJES.length.toLocaleString("es-ES")} personajes de One Piece. El porcentaje indica cuánto coincidís.`
+        : "No se han podido cargar los personajes. Recarga la página e inténtalo de nuevo.";
 
     const etiquetas = {
         genero: "Género", edad: "Edad", altura: "Altura", origen: "Origen",
@@ -912,7 +912,7 @@ function mostrarResultados(perfil, sorteos, resultados) {
     });
 
     if (!resultados.length) {
-        contenedor.appendChild(crearElemento("p", "sin-resultados", "No hay personajes con los datos registrados dentro del margen de ±10 % de edad y altura. Puedes probar otra edad o altura, o completar los datos que faltan en el Excel."));
+        contenedor.appendChild(crearElemento("p", "sin-resultados", "No hemos encontrado ningún personaje con una edad y una altura parecidas a las tuyas. Prueba con otros valores."));
         return;
     }
 
@@ -962,28 +962,27 @@ function mostrarResultados(perfil, sorteos, resultados) {
         tarjeta.appendChild(barra);
     }
 
-        tarjeta.appendChild(crearElemento("p", "cobertura-datos", `Criterios con datos conocidos: ${resultado.criteriosEvaluados} de ${resultado.criteriosPosibles} (${resultado.cobertura}% del peso aplicable). Los campos vacíos solo reciben un 50 % neutral cuando marcaste «Me da igual».`));
-
         const datos = crearElemento("div", "datos-resultado");
         const frutaEstado = estadoFruta(p);
         const fruta = frutaEstado === true
-            ? valorSeguro(p.frutaNombre, valorSeguro(p.frutaTipo, "Fruta registrada"))
-            : frutaEstado === false ? "Sin Fruta del Diablo (confirmado)" : "Sin dato";
+            ? valorSeguro(p.frutaNombre, valorSeguro(p.frutaTipo, "Sí"))
+            : frutaEstado === false ? "No tiene" : null;
         const recompensaTexto = numeroValido(p.recompensa)
-            ? (p.recompensa > 0 ? `${formatoNumero(p.recompensa)} berries` : "Sin recompensa (confirmado)")
-            : "Sin dato";
+            ? (p.recompensa > 0 ? `${formatoNumero(p.recompensa)} berries` : "Sin recompensa")
+            : null;
         const campos = [
-            ["Edad", numeroValido(p.edad) ? `${formatoNumero(p.edad)} años` : "Sin dato"],
-            ["Altura", numeroValido(p.altura) ? `${formatoNumero(p.altura)} cm` : "Sin dato"],
-            ["Género", valorSeguro(p.sexo)],
-            ["Origen", valorSeguro(p.origen)],
-            ["Estado", valorSeguro(p.estado)],
-            ["Raza", valorSeguro(p.raza)],
+            ["Edad", numeroValido(p.edad) ? `${formatoNumero(p.edad)} años` : null],
+            ["Altura", numeroValido(p.altura) ? `${formatoNumero(p.altura)} cm` : null],
+            ["Género", valorSeguro(p.sexo, null)],
+            ["Origen", valorSeguro(p.origen, null)],
+            ["Estado", valorSeguro(p.estado, null)],
+            ["Raza", valorSeguro(p.raza, null)],
             ["Fruta", fruta],
-            ["Haki", valorSeguro(p.haki)],
+            ["Haki", valorSeguro(p.haki, null)],
             ["Recompensa", recompensaTexto]
         ];
-        campos.forEach(([label, valor]) => {
+        // Solo se muestran los datos conocidos del personaje.
+        campos.filter(([, valor]) => valor && valor !== "Desconocido").forEach(([label, valor]) => {
             const item = crearElemento("p", "dato-resultado");
             item.appendChild(crearElemento("span", "dato-etiqueta", `${label}: `));
             item.appendChild(document.createTextNode(valor));
@@ -998,17 +997,13 @@ function mostrarResultados(perfil, sorteos, resultados) {
             tarjeta.appendChild(crearElemento("p", "coincidencias-nota", `Coincide especialmente en: ${motivos.map(m => m.texto).join(", ")}.`));
         }
 
-        if (resultado.porcentaje > 0) {
-            const observacion = crearElemento("p", "nota-provisional", "Resultado orientativo de prueba; algunos datos de la base aún están incompletos.");
-            tarjeta.appendChild(observacion);
-        }
         contenedor.appendChild(tarjeta);
     });
 }
 
 function finalizarCuestionario() {
     if (!DATOS_PERSONAJES.length) {
-        mensajeError.textContent = "No se han cargado los datos de personajes. Comprueba que personajes.js está en esta carpeta.";
+        mensajeError.textContent = "No se han podido cargar los personajes. Recarga la página e inténtalo de nuevo.";
         return;
     }
     panelPregunta.hidden = true;
@@ -1027,9 +1022,6 @@ function finalizarCuestionario() {
     } catch (error) {
         console.info("No se pudieron guardar los resultados de sesión.");
     }
-    console.log("Respuestas originales:", { ...respuestas });
-    console.log("Perfil usado para la búsqueda:", perfil);
-    console.log("Mejores coincidencias:", resultados);
 }
 
 formulario.addEventListener("submit", evento => {
