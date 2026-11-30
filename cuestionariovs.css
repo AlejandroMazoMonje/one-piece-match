@@ -8,6 +8,7 @@
 
     min-height: 100vh;
     min-height: 100svh;
+    overflow-x: clip; /* el humo decorativo no provoca scroll lateral */
     padding: 30px 18px 60px;
 
     background-image:
